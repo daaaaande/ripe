@@ -1,0 +1,1 @@
+<resources><style name="Theme.GbLab" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/ic_bg</item></style></resources>
