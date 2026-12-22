@@ -1,0 +1,1 @@
+Initial release of Ripe. Import Gadgetbridge database exports and explore sleep, heart rate, activity, workouts, trends and optional OpenStreetMap workout route maps.
