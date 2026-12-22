@@ -1,36 +1,97 @@
 # Ripe
 
-An offline Android app that turns the data Gadgetbridge collects from your watch into a calm daily picture: sleep, heart, activity and workouts.
+An offline Android app that turns the data collected by
+[Gadgetbridge](https://gadgetbridge.org) into a calm daily picture:
+sleep, heart, activity and workouts.
+
 Avocados ripen as your daily goals fill.
 
-- **Licence:** MIT (see `LICENSE`).
-- **Vibe-coded:** written together with Claude (Anthropic) as a native Kotlin / Jetpack Compose port of a personal R Shiny dashboard. Expect rough edges.
-- **Builds on Gadgetbridge:** Ripe reads the database that [Gadgetbridge](https://gadgetbridge.org) exports. It contains no Gadgetbridge code and is not affiliated with that project.
-- **Tested with Huawei only** so far. Amazfit/Zepp style tables are supported in the code but untested; other brands are not supported yet.
+## Features
 
-## Get the APK without installing anything
-1. Create a private GitHub repository and push this folder.
-2. Open the *Actions* tab -> *Build APK* -> the finished run -> download the artifact **prototype-apk**.
-3. Unzip it, copy `prototype.apk` to the phone, tap it (allow "install unknown apps" once).
+- Sleep analysis and visualizations
+- Heart rate metrics
+- Activity and workout tracking
+- Daily progress visualizations
+- Trends and historical reports
+- Workout route visualization
+- Optional OpenStreetMap tiles
 
-## Build locally
-Open the folder in Android Studio (Ladybug or newer) and press Run, or run `gradle :app:assembleDebug`.
-Unit tests: `gradle :app:testDebugUnitTest`.
+## Privacy
 
-## Installing on a phone
-The app needs the arm64 build (already set in app/build.gradle.kts). Sideloading a debug APK may be blocked by Play Protect, Samsung Auto Blocker or
-Android's developer verification; installing with `adb install` or Android Studio's Run button over USB or Wi-Fi avoids those checks.
+Ripe is designed to work offline.
 
-## Using it
-Gadgetbridge -> Data management -> Export database (zip). Open Gadgetbridge Lab -> Data -> Choose folder (or single files).
-Everything found is stored inside the app, so next time it opens straight on the data.
+Your Gadgetbridge database exports are imported and stored locally
+on your device. No account or cloud service is required.
 
-See `PORTING.md` for the architecture and the porting progress.
+Internet access is only needed when downloading optional
+OpenStreetMap tiles for workout routes.
+
+## Requirements
+
+- Android 8.0 (API 26) or newer
+- Gadgetbridge database exports
+
+Tested with Huawei devices so far. Amazfit/Zepp-style tables
+are supported in the code but remain untested.
+
+Ripe contains no Gadgetbridge code and is not affiliated
+with the Gadgetbridge project.
+
+## Installation
+
+Ripe is open source and currently distributed through its
+GitHub source repository.
+
+F-Droid distribution is being prepared.
+
+## Building
+
+Ripe is a native Android application written in Kotlin
+using Jetpack Compose.
+
+The project uses:
+
+- Android Gradle Plugin 8.7.3
+- Kotlin 2.0.21
+- Gradle 8.9
+- Java 17
+- Android SDK 35
+
+F-Droid build instructions will be maintained separately
+in the official F-Droid metadata repository.
+
+## Using Ripe
+
+1. Open Gadgetbridge.
+2. Go to Data management.
+3. Export your database as a ZIP file.
+4. Open Ripe.
+5. Go to Data and choose the exported folder or files.
+
+Imported data is stored locally inside the app.
 
 ## Staying up to date
-Choose the folder where your hourly Gadgetbridge export lands (Data > Choose folder). The app remembers it and looks for new files every time it
-opens or comes back to the front; files seen before are not copied again, and older databases covered by a newer export are removed.
+
+Choose the folder where your Gadgetbridge exports are stored.
+Ripe checks for new files when it opens or returns to the foreground.
+
+Previously imported files are not copied again.
 
 ## Maps
-Routes are drawn without a map by default. Data > Maps > "Show OpenStreetMap under workout routes" downloads the few tiles around a route from
-tile.openstreetmap.org and caches them (needs the internet permission the app declares).
+
+Workout routes are drawn without a map by default.
+
+Under Data > Maps, you can enable
+"Show OpenStreetMap under workout routes".
+
+This downloads and caches map tiles from
+tile.openstreetmap.org.
+
+## License
+
+Ripe is licensed under the MIT License.
+See [LICENSE](LICENSE).
+
+## Source code
+
+https://github.com/daaaaande/Ripe
